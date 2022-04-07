@@ -1,1 +1,3 @@
-export { default } from "app/pages/home";
+import { NftScreen } from "app/screens/nft";
+
+export default NftScreen;
