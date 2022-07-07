@@ -1,6 +1,6 @@
 {
-  "name": "@showtime/next-react-native",
-  "version": "0.1.0",
+  "name": "@showtime/next",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "STAGE=development NODE_OPTIONS='--inspect' next dev",
