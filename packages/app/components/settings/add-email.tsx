@@ -1,16 +1,17 @@
 import { useCallback, useState, useEffect } from "react";
 
 import { useRouter } from "@showtime-xyz/universal.router";
-import { Text } from "@showtime-xyz/universal.text";
 import { View } from "@showtime-xyz/universal.view";
 
 import { useManageAccount } from "app/hooks/use-manage-account";
 import { useWeb3 } from "app/hooks/use-web3";
 import { useMagic, Relayer } from "app/lib/magic";
+import { useRudder } from "app/lib/rudderstack";
 
 import { EmailInput } from "./email-input";
 
 export const AddEmailModal = () => {
+  const { rudder } = useRudder();
   const router = useRouter();
   const { setMountRelayerOnApp } = useWeb3();
   const { addEmail } = useManageAccount();
@@ -27,6 +28,10 @@ export const AddEmailModal = () => {
 
   const submitEmail = useCallback(
     async (email: string) => {
+      rudder?.track("Button Clicked", {
+        name: "Login with email",
+      });
+
       try {
         const did = await magic.auth.loginWithMagicLink({ email });
         if (did) {
@@ -34,18 +39,15 @@ export const AddEmailModal = () => {
           router.pop();
         }
       } catch (error) {
-        console.log("Error:", error);
+        console.error(error);
       }
     },
-    [magic, addEmail, router]
+    [magic, addEmail, router, rudder]
   );
 
   return (
     <>
       <View tw="flex h-full px-4">
-        <Text tw="px-2 py-8 text-base font-bold text-gray-900 dark:text-white">
-          Enter your email to receive a sign in link.
-        </Text>
         <EmailInput
           key="login-email-field"
           onSubmit={submitEmail}
